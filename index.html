@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Background Remover & HD Upscaler</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>AI Background Remover & HD Upscaler</h1>
+      <p class="sub">Remove image backgrounds locally with AI, enhance sharpness, and export up to 4K</p>
+    </header>
+
+    <!-- 1. INITIAL UPLOAD -->
+    <label class="upload-area" id="uploadBox">
+      <input type="file" id="imageInput" accept="image/*" />
+      <div class="upload-icon">🖼️</div>
+      <div class="upload-title">Click to upload an image</div>
+      <div class="upload-hint">Supports PNG, JPG, or WEBP</div>
+    </label>
+
+    <div class="status-bar" id="statusBar">⏳ Loading AI model and removing background...</div>
+
+    <!-- 2. EDITOR & PREVIEW -->
+    <div class="workspace" id="workspace">
+      <div class="controls">
+        <span class="controls-label">1. Choose New Background (5 Options):</span>
+        <div class="bg-options">
+          <button type="button" class="bg-btn active" data-type="color" data-val="#ffffff">
+            <span class="swatch" style="background:#ffffff;"></span> White
+          </button>
+          <button type="button" class="bg-btn" data-type="color" data-val="#000000">
+            <span class="swatch" style="background:#000000;"></span> Black
+          </button>
+          <button type="button" class="bg-btn" data-type="color" data-val="#0f172a">
+            <span class="swatch" style="background:#0f172a;"></span> Dark Blue
+          </button>
+          <button type="button" class="bg-btn" data-type="color" data-val="#f472b6">
+            <span class="swatch" style="background:#f472b6;"></span> Pink
+          </button>
+          <label class="bg-btn" id="customBgBtn">
+            📁 Custom Image
+            <input type="file" id="bgImageInput" accept="image/*" hidden />
+          </label>
+        </div>
+      </div>
+
+      <!-- RESOLUTION & FORMAT -->
+      <div class="export-grid">
+        <div class="export-field">
+          <label for="resSelect">2. Quality & Resolution Enhancement:</label>
+          <select id="resSelect">
+            <option value="original">Original (No resizing)</option>
+            <option value="720">720p HD (1280px max side)</option>
+            <option value="1080" selected>1080p Full HD (1920px max side)</option>
+            <option value="1440">2K Quad HD (2560px max side)</option>
+            <option value="2160">4K Ultra HD (3840px max side)</option>
+          </select>
+          <div class="res-badge" id="dimDisplay">Output: —</div>
+        </div>
+
+        <div class="export-field">
+          <label for="formatSelect">3. Output File Format:</label>
+          <select id="formatSelect">
+            <option value="image/png" data-ext="png" selected>PNG (Lossless quality)</option>
+            <option value="image/jpeg" data-ext="jpg">JPG / JPEG (Lightweight)</option>
+            <option value="image/webp" data-ext="webp">WEBP (Modern & web-optimized)</option>
+          </select>
+          <div class="res-badge">Auto-sharpening filter: Active ✓</div>
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <canvas id="resultCanvas"></canvas>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-danger" id="resetBtn">🗑️ Clear & Start Over</button>
+        <button type="button" class="btn btn-primary" id="downloadBtn">⬇ Download Result</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
